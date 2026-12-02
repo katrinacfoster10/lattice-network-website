@@ -45,33 +45,7 @@
 
 /* ---- How to join: numbered steps, light ground -------------------- */
 
-.com-steps {
-  list-style: none;
-  counter-reset: step;
-  border-top: 1px solid var(--lattice-border);
-  margin-top: 2rem;
-  max-width: 68ch;
-}
-.com-steps li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 46px 1fr;
-  gap: 0.75rem;
-  align-items: start;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--lattice-border);
-  font-size: 1.02rem;
-  line-height: 1.55;
-}
-.com-steps li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--lattice-font-ui);
-  font-size: var(--lattice-size-label);
-  font-weight: 600;
-  letter-spacing: var(--lattice-track-numeral);
-  color: var(--lattice-cobalt);
-  padding-top: 0.3rem;
-}
+/* .com-steps (numbered list) moved to styles.css: /peer-circles uses it too. */
 
 /* ---- FAQ accordion, light ground ----------------------------------- */
 

@@ -800,6 +800,54 @@ a:hover { color: var(--lattice-ink-navy); }
    (non-italic) "Who it is for" copy on /community. */
 .circle-work-section .circle-lead { font-style: italic; }
 
+/* "What happens in a circle" (Dec 2026). The section now closes on a
+   full-bleed navy pull-quote band, like What We're Building on the home
+   page, so it carries no bottom padding of its own — this overrides the
+   desktop 40px above. */
+.circle-work-section { padding-bottom: 0; }
+.circle-work-section .circle-format { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+.circle-sub { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.pull-source {
+  font-family: var(--lattice-font-ui);
+  font-size: var(--lattice-size-label);
+  font-weight: 600;
+  letter-spacing: var(--lattice-track-numeral);
+  text-transform: uppercase;
+  color: var(--lattice-text-on-navy-2);
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+/* Numbered list, shared by /community (join steps) and /peer-circles
+   (what happens in a circle). Moved from community.css. */
+.com-steps {
+  list-style: none;
+  counter-reset: step;
+  border-top: 1px solid var(--lattice-border);
+  margin-top: 2rem;
+  max-width: 68ch;
+}
+.com-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--lattice-border);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+.com-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--lattice-font-ui);
+  font-size: var(--lattice-size-label);
+  font-weight: 600;
+  letter-spacing: var(--lattice-track-numeral);
+  color: var(--lattice-cobalt);
+  padding-top: 0.3rem;
+}
+
 /* A quieter divider than the 2px navy section rule. */
 .rule-soft {
   border: 0;
