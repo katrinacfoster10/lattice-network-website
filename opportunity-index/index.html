@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opportunity Index | The Lattice</title>
+  <meta name="description" content="Compare the work you're considering against what matters to you, then see what fits in a month." />
+
+  <!-- Unlisted: reachable by direct link only, and kept out of search. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Fonts: Newsreader (display) + Inter (UI, body, wordmark). Two families only. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%230B1B3A'/%3E%3Cg stroke='%23F3F4F6' stroke-width='12' stroke-linecap='round' fill='none' transform='translate(50,50) rotate(45)'%3E%3Cline x1='-9' y1='-34' x2='-9' y2='1'/%3E%3Cline x1='-9' y1='17' x2='-9' y2='34'/%3E%3Cline x1='9' y1='-34' x2='9' y2='-17'/%3E%3Cline x1='9' y1='-1' x2='9' y2='34'/%3E%3Cline x1='-34' y1='-9' x2='-17' y2='-9'/%3E%3Cline x1='-1' y1='-9' x2='34' y2='-9'/%3E%3Cline x1='-34' y1='9' x2='1' y2='9'/%3E%3Cline x1='17' y1='9' x2='34' y2='9'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Root-relative, because this page sits in its own folder. -->
+  <link rel="stylesheet" href="/css/brand-tokens.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/lexicon.css" />
+  <link rel="stylesheet" href="/css/opportunity-index.css" />
+</head>
+<body class="oi-page">
+
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="The Lattice — home">
+        <svg class="mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="13" stroke-linecap="round" fill="none" transform="translate(50,50) rotate(45)">
+            <line x1="-9" y1="-34" x2="-9" y2="1" /><line x1="-9" y1="17" x2="-9" y2="34" />
+            <line x1="9" y1="-34" x2="9" y2="-17" /><line x1="9" y1="-1" x2="9" y2="34" />
+            <line x1="-34" y1="-9" x2="-17" y2="-9" /><line x1="-1" y1="-9" x2="34" y2="-9" />
+            <line x1="-34" y1="9" x2="1" y2="9" /><line x1="17" y1="9" x2="34" y2="9" />
+          </g>
+        </svg>
+        <span class="wordmark">The Lattice</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/peer-circles">Peer Circles</a>
+        <a href="/community">Online Community</a>
+        <a href="/#who">Who It's For</a>
+        <a href="/#organizations">For Organizations</a>
+        <a class="btn btn-citron btn-sm" href="/#join">Stay informed</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="lex-intro ground-navy">
+      <div class="wrap">
+        <span class="eyebrow eyebrow-iris">Community resource</span>
+        <h1>Opportunity Index</h1>
+        <p class="lex-deck">Compare the work you're considering against what matters to you, then see what fits in a month.</p>
+        <p class="lex-back">You're working in your own copy. What you enter stays in this browser, and The Lattice can't see it. On a shared computer, clear your entries when you finish.</p>
+        <div class="lex-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="oi-demo" data-act="demo">See a worked example</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-act="open">Open a saved copy</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="oi-clear" data-act="clear" hidden>Clear my entries</button>
+          <a class="btn btn-ghost btn-sm" href="/resources">All resources</a>
+        </div>
+        <input type="file" id="oi-file" accept=".html,.htm,text/html" aria-label="Open a saved copy" hidden />
+      </div>
+    </section>
+
+    <div class="oi-bar" id="oi-bar">
+      <div class="wrap oi-bar-inner">
+        <p class="oi-status" id="oi-status" role="status"></p>
+        <button class="btn btn-cobalt btn-sm" type="button" id="oi-save" data-act="save">Save a copy</button>
+      </div>
+    </div>
+
+    <section class="oi-body ground-white">
+      <div class="wrap">
+        <div class="oi-example" id="oi-example" hidden>
+          <p><b>This is a made-up example.</b> Change anything you like. It won't affect your own entries, and it won't be saved.</p>
+          <p>She wants a steady income and Wednesdays free for board work. The COO role pays for two days but expects replies all week. The advisory retainer offers fixed days. In Portfolio mix, try swapping the retainer and board seat for the COO role.</p>
+          <button class="oi-link" type="button" data-act="demo">Back to my own</button>
+        </div>
+        <nav aria-label="Steps">
+          <ol class="oi-steps" id="oi-steps">
+            <li><a href="#priorities" data-go="0"><span>1.</span> My priorities</a></li>
+            <li><a href="#compare" data-go="1"><span>2.</span> Compare opportunities</a></li>
+            <li><a href="#questions" data-go="2"><span>3.</span> Follow-up questions</a></li>
+            <li><a href="#mix" data-go="3"><span>4.</span> Portfolio mix</a></li>
+          </ol>
+        </nav>
+        <div id="oi-stage"><noscript><p>The Opportunity Index needs JavaScript turned on.</p></noscript></div>
+      </div>
+    </section>
+
+    <div class="oi-toast" id="oi-toast" role="status" hidden>
+      <span id="oi-toast-text"></span>
+      <button type="button" id="oi-undo" data-act="undo">Undo</button>
+    </div>
+    <div class="oi-print" id="oi-print"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="f-brand">
+          <svg class="mark" viewBox="0 0 100 100" width="24" height="24" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="13" stroke-linecap="round" fill="none" transform="translate(50,50) rotate(45)">
+              <line x1="-9" y1="-34" x2="-9" y2="1" /><line x1="-9" y1="17" x2="-9" y2="34" />
+              <line x1="9" y1="-34" x2="9" y2="-17" /><line x1="9" y1="-1" x2="9" y2="34" />
+              <line x1="-34" y1="-9" x2="-17" y2="-9" /><line x1="-1" y1="-9" x2="34" y2="-9" />
+              <line x1="-34" y1="9" x2="1" y2="9" /><line x1="17" y1="9" x2="34" y2="9" />
+            </g>
+          </svg>
+          <span class="wordmark">The Lattice</span>
+        </div>
+        <p class="f-dates">Online Community membership is open · Peer Circles for experienced senior women</p>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <a href="mailto:hello@thelattice.ca">Contact</a>
+        <a href="/community">Online Community</a>
+        <a href="/peer-circles">Peer Circles</a>
+        <a href="/#join">Stay informed</a>
+        <a href="#" id="consent-reopen">Cookie settings</a>
+      </nav>
+      <p class="copyright">© 2026 The Lattice</p>
+    </div>
+  </footer>
+
+  <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+    <div class="wrap consent-inner">
+      <div>
+        <p class="consent-title">Cookies</p>
+        <p class="consent-text">
+          We'd like to use analytics cookies to understand how this site is used.
+          They're optional — nothing is set unless you accept.
+        </p>
+      </div>
+      <div class="consent-actions">
+        <button class="btn btn-citron btn-sm" type="button" id="consent-accept">Accept</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="consent-decline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/analytics.js"></script>
+  <script src="/js/opportunity-index.js"></script>
+</body></html>
