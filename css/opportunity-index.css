@@ -1,0 +1,141 @@
+/* ============================================================
+   THE LATTICE — Opportunity Index (/opportunity-index)
+
+   A working tool, so the intro is short and the controls lead.
+   Uses lexicon.css for the navy intro band. Light-ground buttons
+   are cobalt: citron stays on navy (see styles.css).
+   ============================================================ */
+
+/* The save bar is the sticky element here, so the site header scrolls away. */
+.oi-page .site-header { position: static; }
+.oi-page { --lattice-header-offset: 84px; }
+.oi-page .lex-intro { padding-block: clamp(1.75rem, 4vw, 2.75rem); }
+.oi-page [hidden] { display: none !important; }
+
+/* ---- Save bar ---- */
+.oi-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--lattice-mist-grey);
+  border-bottom: 1px solid var(--lattice-border-strong);
+}
+.oi-bar.needs-save { box-shadow: inset 0 3px 0 var(--lattice-cobalt); }
+.oi-bar-inner { display: flex; align-items: center; gap: 0.6rem 1rem; flex-wrap: wrap; padding-block: 0.7rem; }
+.oi-status { flex: 1 1 18rem; font-size: 0.9rem; line-height: 1.4; }
+.oi-status b { color: var(--lattice-ink-navy); }
+.oi-page button:disabled { opacity: 0.5; cursor: default; transform: none; }
+.oi-plain { padding: 0.68rem 1.15rem; min-height: 44px; font-size: 0.88rem; background: var(--lattice-cool-white); color: var(--lattice-ink-navy); border: 1px solid var(--lattice-ink-navy); }
+.oi-plain:hover { background: var(--lattice-mist-grey); }
+.oi-link {
+  background: none; border: 0; padding: 0.5rem 0; min-height: 44px;
+  font: 500 0.9rem var(--lattice-font-ui); color: var(--lattice-cobalt);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.oi-link:hover { color: var(--lattice-ink-navy); }
+
+/* ---- Steps ---- */
+.oi-body { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 6vw, 5rem); }
+.oi-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 2px solid var(--lattice-ink-navy); }
+.oi-steps a { display: flex; gap: 0.55rem; align-items: center; height: 100%; min-height: 48px; padding: 0.7rem 0.9rem; font-size: 0.92rem; font-weight: 500; line-height: 1.25; color: var(--lattice-ink-navy); background: var(--lattice-mist-grey); }
+.oi-steps li + li a { border-left: 1px solid var(--lattice-border); }
+.oi-steps a:hover { color: var(--lattice-cobalt); }
+.oi-steps a[aria-current] { background: var(--lattice-cobalt); color: var(--lattice-text-on-navy); }
+.oi-example { margin-bottom: 1.5rem; padding: 1.1rem 1.35rem; background: var(--lattice-mist-grey); border-left: 3px solid var(--lattice-cobalt); }
+.oi-example p + p { margin-top: 0.5rem; }
+
+#oi-stage h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 2rem; }
+#oi-stage h2:focus { outline: 0; }
+#oi-stage h3 { font-size: 1.35rem; }
+.oi-intro { max-width: 70ch; margin: 0.6rem 0 1.5rem; }
+#oi-stage b { color: var(--lattice-ink-navy); }
+.oi-moves { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* ---- Fields ---- */
+.oi-page :is(input:not([type=checkbox]), select, textarea) {
+  width: 100%; min-height: 44px; padding: 0.55rem 0.65rem;
+  font: 400 1rem var(--lattice-font-ui); color: var(--lattice-ink-navy);
+  background: var(--lattice-cool-white);
+  border: 1px solid var(--lattice-text-muted); border-radius: var(--lattice-radius-control);
+}
+.oi-page textarea { display: block; resize: vertical; }
+.oi-page input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--lattice-cobalt); }
+.oi-page .amount:invalid { border-color: var(--lattice-error); }
+#oi-stage label { font-weight: 500; color: var(--lattice-ink-navy); }
+.oi-add { margin-top: 1.5rem; max-width: 34rem; }
+.oi-add div { display: flex; gap: 0.6rem; margin-top: 0.4rem; }
+.oi-tools { margin-bottom: 1rem; }
+.oi-tick { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+
+/* ---- Tables ---- */
+.oi-page table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.oi-page :is(th, td) { padding: 0.6rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--lattice-border); font-size: 0.92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.oi-page th { font-weight: 600; color: var(--lattice-ink-navy); }
+.oi-page small { display: block; font-size: 0.82rem; font-weight: 400; color: var(--lattice-text-muted); }
+.oi-page summary { cursor: pointer; }
+.oi-page thead th { background: var(--lattice-ink-navy); color: var(--lattice-text-on-navy); }
+.oi-page .section :is(th, td) { background: var(--lattice-mist-grey); color: var(--lattice-cobalt); }
+.oi-page .summary :is(th, td) { background: var(--lattice-mist-grey); vertical-align: top; }
+.oi-priorities th { width: 55%; }
+.oi-scroll { overflow: auto; }
+#oi-matrix { max-height: 75vh; border-bottom: 1px solid var(--lattice-ink-navy); }
+#oi-matrix th:first-child { position: sticky; left: 0; z-index: 1; width: 230px; }
+#oi-matrix tbody tr:not(.section, .summary) th { background: var(--lattice-cool-white); }
+#oi-matrix thead th { position: sticky; top: 0; z-index: 2; }
+#oi-matrix thead th:first-child { z-index: 3; }
+.oi-mix { margin-top: 1.75rem; }
+.oi-mix table { min-width: 860px; }
+.oi-mix th:first-child { width: 25%; }
+.oi-page select.great { background: #E9EFFF; }
+.oi-page select.good { background: #EEF5EF; }
+.oi-page select.short { background: #FCEBE4; }
+.oi-page select.question { background: #FFF5D8; }
+.oi-page select.neutral { background: var(--lattice-mist-grey); }
+.track { height: 7px; margin-top: 4px; background: var(--lattice-border); }
+.track div { height: 100%; background: var(--lattice-cobalt); }
+#oi-stage .warn { color: #963810; }
+#oi-stage .okay { color: #19543E; }
+
+/* ---- Questions and mix ---- */
+.oi-offer { padding-block: 1.5rem; border-bottom: 1px solid var(--lattice-border); }
+.oi-offer ul { padding-left: 1.2rem; margin: 0.9rem 0; }
+.oi-offer li { margin-block: 0.7rem; }
+.oi-offer p { margin-top: 0.6rem; }
+.oi-offer label, .oi-reflect { display: block; margin-top: 1rem; }
+.oi-page label textarea { margin-top: 0.4rem; }
+.oi-targets { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.oi-targets label { flex: 0 1 15rem; }
+.oi-targets input { margin-top: 0.4rem; }
+#oi-totals p, #oi-issues p { margin-top: 0.7rem; }
+.oi-finish { margin-top: 2.25rem; padding: 1.5rem; background: var(--lattice-mist-grey); border-left: 3px solid var(--lattice-cobalt); }
+.oi-finish p { margin: 0.4rem 0 1rem; }
+.oi-finish .btn { margin: 0 0.5rem 0.5rem 0; }
+
+/* ---- Message with undo ---- */
+.oi-toast { position: fixed; z-index: 60; left: 50%; bottom: 1.25rem; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1.2rem; background: var(--lattice-ink-navy); color: var(--lattice-text-on-navy); border-radius: var(--lattice-radius-control); font-size: 0.92rem; }
+.oi-toast button { background: none; border: 0; color: inherit; font: 600 0.92rem var(--lattice-font-ui); text-decoration: underline; cursor: pointer; min-height: 32px; }
+.oi-print { display: none; }
+
+@media (max-width: 700px) {
+  .oi-steps { grid-template-columns: 1fr 1fr; }
+  .oi-steps li:nth-child(n+3) a { border-top: 1px solid var(--lattice-border); }
+  .oi-steps li:nth-child(3) a { border-left: 0; }
+  .oi-bar-inner { flex-wrap: nowrap; }
+  .oi-status { flex-basis: 0; font-size: 0.82rem; }
+  .oi-bar .btn { flex: none; }
+  .oi-priorities th { width: 46%; }
+  #oi-matrix th:first-child { width: 130px; }
+  .oi-moves .btn { width: 100%; }
+}
+
+@media print {
+  .oi-page > *:not(main), .oi-page main > *:not(.oi-print) { display: none !important; }
+  .oi-print { display: block; font-size: 10pt; }
+  .oi-print h1 { font-size: 22pt; }
+  .oi-print h2 { font-size: 15pt; margin-top: 16pt; }
+  .oi-print h3 { font-size: 12pt; margin-top: 10pt; }
+  .oi-print table { margin-bottom: 12pt; }
+  .oi-print :is(h1, h2, h3) { break-after: avoid; }
+  .oi-print :is(tr, li) { break-inside: avoid; }
+  .oi-print :is(th, td) { padding: 4px; font-size: 9pt; }
+  .oi-print thead th { background: none; color: var(--lattice-ink-navy); }
+  .oi-print ul { padding-left: 16pt; }
+}
